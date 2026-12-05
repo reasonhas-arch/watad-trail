@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرحّال السوري — وتد</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #121412;
+      color: #f0f2ef;
+      margin: 0;
+      padding: 16px;
+      padding-bottom: 70px;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 12px; }
+    .card {
+      background: #1d211d;
+      border: 1px solid #2e352e;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    button {
+      background: #3b7a57;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    pre {
+      background: #111311;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      direction: ltr;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <h1>الرحّال السوري — فريق وتد</h1>
+  <div class="card">
+    <div><strong>الموقع الحالي (GPS):</strong></div>
+    <div id="coords">لم يتم التحديد بعد</div>
+    <button onclick="getLoc()">تحديد الموقع الآن</button>
+    <button onclick="exportGPX()">تصدير GPX</button>
+  </div>
+  <div class="card">
+    <div><strong>سجل النقاط المحفوظة:</strong></div>
+    <pre id="log">[]</pre>
+  </div>
+  <script>
+    let points = JSON.parse(localStorage.getItem("watad_pts") || "[]");
+    renderLog();
+    function renderLog() {
+      document.getElementById("log").textContent = JSON.stringify(points, null, 2);
+    }
+    function getLoc() {
+      if (!navigator.geolocation) {
+        document.getElementById("coords").textContent = "GPS غير مدعوم على هذا الجهاز";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const p = {
+            lat: pos.coords.latitude.toFixed(6),
+            lon: pos.coords.longitude.toFixed(6),
+            time: new Date().toISOString()
+          };
+          document.getElementById("coords").textContent = `${p.lat}, ${p.lon}`;
+          points.push(p);
+          localStorage.setItem("watad_pts", JSON.stringify(points));
+          renderLog();
+        },
+        (err) => {
+          document.getElementById("coords").textContent = "تعذر الحصول على الموقع: " + err.message;
+        },
+        { enableHighAccuracy: true }
+      );
+    }
+    function exportGPX() {
+      const trkpts = points.map(p => `<trkpt lat="${p.lat}" lon="${p.lon}"><time>${p.time}</time></trkpt>`).join("\n");
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Watad">\n<trk><name>Watad Trail</name><trkseg>\n${trkpts}\n</trkseg></trk>\n</gpx>`;
+      const blob = new Blob([gpx], { type: "application/gpx+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "watad-trail.gpx";
+      a.click();
+    }
+  </script>
+</body>
+</html>
