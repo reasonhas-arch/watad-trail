@@ -1,0 +1,10 @@
+{
+  "name": "الرحال السوري - فريق وتد",
+  "short_name": "الرحال السوري",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1b14",
+  "theme_color": "#1b4332",
+  "description": "تطبيق فريق وتد للرحالة والتخييم"
+}
