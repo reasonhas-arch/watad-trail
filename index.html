@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>الرحال السوري — Al-Rahhal Al-Souri</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#1b4332" />
+  <meta name="theme-color" content="#08120e" />
   <style>
     :root {
       --bg: #08120e;
@@ -13,7 +13,7 @@
       --card-2: #142b21;
       --border: #234737;
       --text: #eef6f1;
-      --muted: #9eb8aa;
+      --muted: #9eb0a5;
       --accent: #1ea866;
       --accent-dark: #136f43;
       --warn: #d9822b;
@@ -22,14 +22,14 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0 0 82px 0;
+      padding: 0 0 78px 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
     .topbar {
-      background: #0b1812;
+      background: #06100c;
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
       position: sticky;
@@ -43,7 +43,30 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .brand-title { font-weight: 700; font-size: 16px; }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #05110b;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
     .badge-row {
       display: flex;
       align-items: center;
@@ -54,7 +77,7 @@
     .pill {
       background: var(--card-2);
       border: 1px solid var(--border);
-      color: #cfe6da;
+      color: #cfe0d6;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
@@ -66,7 +89,7 @@
     }
     .search-box {
       width: 100%;
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -74,215 +97,520 @@
       color: var(--text);
       font-size: 14px;
     }
-    .container { padding: 12px; max-width: 900px; margin: 0 auto; }
+    .container {
+      padding: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
     }
-    .card-title { font-size: 16px; font-weight: 700; margin: 0 0 6px 0; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
-    .chip {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #06130d;
+    .card-title {
       font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
     }
-    .btn {
-      background: var(--accent);
-      color: #06130d;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-sec {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .region-box {
-      border: 1px solid var(--border);
-      background: #0c1a14;
-      border-radius: 12px;
-      padding: 10px;
-      margin-top: 10px;
-    }
-    .region-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .gov-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 8px;
-    }
-    .sub-item {
-      background: #0b1712;
-      border: 1px solid #1e3d2f;
-      border-radius: 8px;
-      padding: 7px 10px;
-      margin-top: 6px;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .map-canvas {
-      background: #07130e;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      height: 230px;
-      position: relative;
-      overflow: hidden;
-      background-image:
-        linear-gradient(to right, rgba(64, 145, 108, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(64, 145, 108, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    .map-pin {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      background: var(--card-2);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .stat-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    .footer-credit {
-      text-align: center;
+    .muted {
       color: var(--muted);
-      font-size: 12px;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #0c1a14;
+      font-size: 13px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
       margin-top: 10px;
+    }
+    .item-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .item-btn.active {
+      border-color: var(--accent);
+      background: rgba(30, 168, 102, 0.18);
+    }
+    pre {
+      background: #060e0b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #b7e4c7;
+      direction: ltr;
+      text-align: left;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 10px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #091510;
+      color: var(--text);
+      font-size: 13px;
     }
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #0a1611;
+      background: #06100c;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       z-index: 30;
     }
     .nav-btn {
       background: none;
       border: none;
       color: var(--muted);
-      padding: 9px 4px;
-      font-size: 12px;
+      padding: 8px 4px;
+      font-size: 11px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
     .nav-btn.active {
       color: #7ef0b5;
-      background: rgba(30, 168, 102, 0.14);
       font-weight: 700;
+      background: rgba(30, 168, 102, 0.12);
     }
     .hidden { display: none; }
-    input, textarea, select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card);
       border: 1px solid var(--border);
-      background: #091510;
-      color: var(--text);
-      font-size: 13px;
-      margin-top: 4px;
+      border-radius: 14px;
+      padding: 16px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
+      overflow-y: auto;
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-row">
       <div class="brand-title">الرحال السوري — Al-Rahhal Al-Souri</div>
-      <div class="btn-row" style="margin-top:0;">
-        <button class="btn-sec" onclick="openTab('community')">الإعدادات</button>
-        <button class="btn-sec" onclick="toggleAddPlaceForm()">+ إضافة مكان</button>
+      <div class="btn-row">
+        <button class="btn" onclick="openModal('settingsModal')">الإعدادات</button>
+        <button class="btn btn-primary" onclick="openModal('addPlaceModal')">+ إضافة مكان</button>
       </div>
     </div>
     <div class="badge-row">
-      <span class="pill pill-live">أوفلاين — جاهز للميدان</span>
-      <span class="pill" id="downloadedCount">0 / 14 محملة</span>
+      <span class="pill pill-live" id="offlineStatus">أوفلاين — جاهز للميدان</span>
+      <span class="pill" id="ptsCountPill">النقاط: 0</span>
+      <span class="pill" id="savedPlacesPill">الأماكن: 0</span>
     </div>
-    <input id="globalSearch" class="search-box" type="text" placeholder="بحث شامل في المحافظات الـ 14، المدن، النواحي، المسارات..." oninput="renderAtlas()" />
-  </div>
+    <input id="globalSearch" class="search-box" type="search" placeholder="بحث شامل في المحافظات الـ 14، المدن، النواحي، المسارات..." oninput="handleSearch(this.value)" />
+  </header>
 
-  <div class="container">
-    <div id="addPlacePanel" class="card hidden">
-      <div class="card-title">إضافة موقع أو مسار جديد للأطلس</div>
+  <main class="container">
+    <!-- تبويب 1: الأطلس -->
+    <section id="tab-atlas" class="tab-section">
+      <div class="card">
+        <div class="card-title">التقسيم الجغرافي والإداري لسوريا (14 محافظة)</div>
+        <div class="muted">اضغط على المحافظة لعرض أبرز المدن والمناطق والمسارات الجبلية والساحلية والبادية.</div>
+        <div id="govList" class="grid-2"></div>
+      </div>
+      <div id="govDetailsCard" class="card hidden">
+        <div class="card-title" id="govDetailsTitle"></div>
+        <div class="muted" id="govDetailsDesc"></div>
+        <div id="govDetailsAreas" class="grid-2"></div>
+      </div>
+      <div id="searchResultsCard" class="card hidden">
+        <div class="card-title">نتائج البحث</div>
+        <div id="searchResultsBody" class="muted"></div>
+      </div>
+    </section>
+
+    <!-- تبويب 2: الخريطة -->
+    <section id="tab-map" class="tab-section hidden">
+      <div class="card">
+        <div class="card-title">الإحداثيات الحية وتصدير المسار (GPX)</div>
+        <div class="muted">تحديد الموقع عبر GPS وحفظ نقاط الرحلة محلياً حتى بدون إنترنت.</div>
+        <div id="coords" class="pill" style="display:inline-block; margin-top:8px;">لم يتم التحديد بعد</div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-primary" onclick="getLoc()">تحديد الموقع الآن</button>
+          <button class="btn" onclick="exportGPX()">تصدير GPX</button>
+          <button class="btn" onclick="clearPoints()">مسح النقاط</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">سجل النقاط المحفوظة</div>
+        <pre id="log">[]</pre>
+      </div>
+    </section>
+
+    <!-- تبويب 3: الميدان والبقاء -->
+    <section id="tab-field" class="tab-section hidden">
+      <div class="card">
+        <div class="card-title">قواعد الميدان والسلامة — فريق وتد</div>
+        <div class="muted">الالتزام بالمسار المحدد، عدم ترك أي أثر (Leave No Trace)، حمل المياه الكافية، ومراجعة حالة الطقس قبل الانطلاق.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">حاسبة المياه والزاد للرحلة</div>
+        <label class="muted">عدد المشاركين</label>
+        <input id="calcPeople" type="number" value="10" min="1" oninput="calcSupplies()" />
+        <label class="muted">مدة الرحلة (أيام)</label>
+        <input id="calcDays" type="number" value="2" min="1" oninput="calcSupplies()" />
+        <div id="calcOutput" class="pill" style="display:inline-block; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <!-- تبويب 4: المجتمع -->
+    <section id="tab-community" class="tab-section hidden">
+      <div class="card">
+        <div class="card-title">ملاحظات وتقارير الميدان</div>
+        <div class="muted">سجّل ملاحظة أو نقطة التقاء أو تنبيهاً للمجموعة ليُحفظ محلياً على جهازك.</div>
+        <input id="noteTitle" type="text" placeholder="عنوان الملاحظة أو المسار..." />
+        <textarea id="noteBody" rows="3" placeholder="اكتب تفاصيل الموقع أو التنبيه أو حالة الطريق..."></textarea>
+        <button class="btn btn-primary" onclick="addNote()">حفظ الملاحظة</button>
+      </div>
+      <div class="card">
+        <div class="card-title">الملاحظات المسجلة</div>
+        <div id="notesList" class="muted">لا توجد ملاحظات بعد.</div>
+      </div>
+    </section>
+
+    <!-- تبويب 5: مساحتي -->
+    <section id="tab-me" class="tab-section hidden">
+      <div class="card">
+        <div class="card-title">مساحتي — الأماكن المحفوظة</div>
+        <div id="customPlacesList" class="muted">لم تقم بإضافة أماكن مخصصة بعد.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">إدارة البيانات المحلية</div>
+        <div class="btn-row">
+          <button class="btn" onclick="exportAllJSON()">نسخة احتياطية JSON</button>
+          <button class="btn" style="border-color:var(--danger); color:#ff9e9e;" onclick="resetAllData()">حذف جميع البيانات</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-atlas" onclick="switchTab('tab-atlas', this)"><span>الأطلس</span></button>
+    <button class="nav-btn" data-tab="tab-map" onclick="switchTab('tab-map', this)"><span>الخريطة</span></button>
+    <button class="nav-btn" data-tab="tab-field" onclick="switchTab('tab-field', this)"><span>الميدان</span></button>
+    <button class="nav-btn" data-tab="tab-community" onclick="switchTab('tab-community', this)"><span>المجتمع</span></button>
+    <button class="nav-btn" data-tab="tab-me" onclick="switchTab('tab-me', this)"><span>مساحتي</span></button>
+  </nav>
+
+  <!-- نافذة إضافة مكان -->
+  <div id="addPlaceModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('addPlaceModal')">
+    <div class="modal-box">
+      <div class="card-title">إضافة مكان أو نقطة مسار</div>
+      <label class="muted">اسم المكان</label>
+      <input id="placeName" type="text" placeholder="مثال: قلعة الشميميس / وادي العيون" />
       <label class="muted">المحافظة</label>
-      <select id="newPlaceGov"></select>
-      <label class="muted">اسم الموقع أو المسار</label>
-      <input id="newPlaceName" type="text" placeholder="مثال: وادي العيون أو قلعة شميميس" />
-      <label class="muted">التصنيف</label>
-      <select id="newPlaceCat">
-        <option value="المسارات">المسارات</option>
-        <option value="الينابيع">الينابيع</option>
-        <option value="الجبال">الجبال</option>
-        <option value="التخييم">التخييم</option>
-      </select>
+      <select id="placeGov"></select>
+      <label class="muted">ملاحظات</label>
+      <textarea id="placeNote" rows="2" placeholder="ارتفاع، مصدر ماء، أو صعوبة المسار..."></textarea>
       <div class="btn-row">
-        <button class="btn" onclick="saveNewPlace()">حفظ في الأطلس</button>
-        <button class="btn-sec" onclick="toggleAddPlaceForm()">إلغاء</button>
+        <button class="btn btn-primary" onclick="savePlace()">حفظ المكان</button>
+        <button class="btn" onclick="closeModal('addPlaceModal')">إلغاء</button>
       </div>
     </div>
+  </div>
 
-    <!-- قسم الأطلس والتقسيم الجغرافي -->
-    <section id="tab-atlas" class="card">
-      <div class="card-title">التقسيم الجغرافي والإداري لسوريا (14 محافظة)</div>
-      <div class="muted">اضغط على المنطقة لعرض المحافظات تحتها، ثم المحافظة لعرض المدن والمناطق والتفريعات.</div>
-      <div class="btn-row">
-        <button class
+  <!-- نافذة الإعدادات -->
+  <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('settingsModal')">
+    <div class="modal-box">
+      <div class="card-title">الإعدادات وحالة التطبيق</div>
+      <p class="muted">التطبيق يعمل كتطبيق ويب تقدمي (PWA) ويخزّن النقاط والملاحظات والأماكن محلياً في المتصفح.</p>
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="closeModal('settingsModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOVERNORATES = [
+      { name: "دمشق", region: "الوسط والجنوب", areas: ["المزة", "الشاغور", "جبل قاسيون", "الغوطة"] },
+      { name: "ريف دمشق", region: "الوسط والجنوب", areas: ["الزبداني", "بلودان", "معلولا", "دوما", "داريا"] },
+      { name: "حلب", region: "الشمال", areas: ["حلب المدينة", "عفرين", "الباب", "منبج", "جبل سمعان"] },
+      { name: "حمص", region: "الوسط", areas: ["حمص المدينة", "تدمر", "القصير", "الحولة", "الفرقلس"] },
+      { name: "حماة", region: "الوسط", areas: ["حماة المدينة", "سلمية", "مصياف", "محردة", "الغاب"] },
+      { name: "اللاذقية", region: "الساحل والجبال", areas: ["اللاذقية", "جبلة", "الحفة", "كسب", "صلنفة"] },
+      { name: "طرطوس", region: "الساحل والجبال", areas: ["طرطوس", "بانياس", "الشيخ بدر", "الدريكيش", "صافيتا"] },
+      { name: "إدلب", region: "الشمال الغربي", areas: ["إدلب المدينة", "جسر الشغور", "أريحا", "معرة النعمان"] },
+      { name: "دير الزور", region: "الشرق والبادية", areas: ["دير الزور", "الميادين", "البوكمال", "نهر الفرات"] },
+      { name: "الحسكة", region: "الشمال الشرقي", areas: ["الحسكة", "القامشلي", "رأس العين", "المالكية"] },
+      { name: "الرقة", region: "الشمال والبادية", areas: ["الرقة", "الثورة", "تل أبيض", "الرصافة"] },
+      { name: "درعا", region: "الجنوب", areas: ["درعا", "إزرع", "الصنمين", "بصرى الشام"] },
+      { name: "السويداء", region: "الجنوب", areas: ["السويداء", "شهبا", "صلخد", "جبل العرب"] },
+      { name: "القنيطرة", region: "الجنوب", areas: ["القنيطرة", "فيق", "خان أرنبة", "مجدل شمس"] }
+    ];
+
+    let points = JSON.parse(localStorage.getItem("watad_pts") || "[]");
+    let places = JSON.parse(localStorage.getItem("watad_places") || "[]");
+    let notes = JSON.parse(localStorage.getItem("watad_notes") || "[]");
+
+    function initApp() {
+      renderGovs();
+      populateGovSelect();
+      renderLog();
+      renderPlaces();
+      renderNotes();
+      calcSupplies();
+      updateBadges();
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function renderGovs() {
+      const box = document.getElementById("govList");
+      box.innerHTML = "";
+      GOVERNORATES.forEach((g, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "item-btn";
+        btn.innerHTML = `<strong>${g.name}</strong><div class="muted">${g.region} • ${g.areas.length} مناطق</div>`;
+        btn.onclick = () => showGovDetails(idx, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    function showGovDetails(idx, btnEl) {
+      document.querySelectorAll("#govList .item-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const g = GOVERNORATES[idx];
+      const card = document.getElementById("govDetailsCard");
+      document.getElementById("govDetailsTitle").textContent = `محافظة ${g.name}`;
+      document.getElementById("govDetailsDesc").textContent = `الإقليم: ${g.region}`;
+      const areasBox = document.getElementById("govDetailsAreas");
+      areasBox.innerHTML = "";
+      g.areas.forEach(area => {
+        const div = document.createElement("div");
+        div.className = "pill";
+        div.textContent = area;
+        areasBox.appendChild(div);
+      });
+      card.classList.remove("hidden");
+    }
+
+    function populateGovSelect() {
+      const sel = document.getElementById("placeGov");
+      sel.innerHTML = GOVERNORATES.map(g => `<option value="${g.name}">${g.name}</option>`).join("");
+    }
+
+    function handleSearch(query) {
+      const q = query.trim();
+      const resCard = document.getElementById("searchResultsCard");
+      const resBody = document.getElementById("searchResultsBody");
+      if (!q) {
+        resCard.classList.add("hidden");
+        return;
+      }
+      const matches = [];
+      GOVERNORATES.forEach(g => {
+        if (g.name.includes(q) || g.region.includes(q)) {
+          matches.push(`محافظة: ${g.name} (${g.region})`);
+        }
+        g.areas.forEach(a => {
+          if (a.includes(q)) matches.push(`منطقة: ${a} — محافظة ${g.name}`);
+        });
+      });
+      resBody.innerHTML = matches.length
+        ? matches.map(m => `<div class="pill" style="margin:4px 0; display:inline-block;">${m}</div>`).join(" ")
+        : "لا توجد نتائج مطابقة.";
+      resCard.classList.remove("hidden");
+    }
+
+    function renderLog() {
+      document.getElementById("log").textContent = JSON.stringify(points, null, 2);
+      updateBadges();
+    }
+
+    function getLoc() {
+      const coordsEl = document.getElementById("coords");
+      if (!navigator.geolocation) {
+        coordsEl.textContent = "المتصفح لا يدعم تحديد الموقع GPS";
+        return;
+      }
+      coordsEl.textContent = "جاري تحديد الموقع...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const p = {
+            lat: Number(pos.coords.latitude.toFixed(6)),
+            lon: Number(pos.coords.longitude.toFixed(6)),
+            acc: Math.round(pos.coords.accuracy || 0),
+            time: new Date().toISOString()
+          };
+          coordsEl.textContent = `${p.lat}, ${p.lon} (±${p.acc}m)`;
+          points.push(p);
+          localStorage.setItem("watad_pts", JSON.stringify(points));
+          renderLog();
+        },
+        (err) => {
+          coordsEl.textContent = "تعذر الحصول على الموقع: " + err.message;
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function exportGPX() {
+      if (!points.length) {
+        alert("لا توجد نقاط محفوظة لتصديرها.");
+        return;
+      }
+      const trkpts = points.map(p => `<trkpt lat="${p.lat}" lon="${p.lon}"><time>${p.time}</time></trkpt>`).join("\n      ");
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Al-Rahhal Al-Souri - Watad">
+  <trk>
+    <name>Watad Trail Track</name>
+    <trkseg>
+      ${trkpts}
+    </trkseg>
+  </trk>
+</gpx>`;
+      const blob = new Blob([gpx], { type: "application/gpx+xml" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "watad-trail.gpx";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearPoints() {
+      points = [];
+      localStorage.setItem("watad_pts", "[]");
+      renderLog();
+    }
+
+    function calcSupplies() {
+      const people = Math.max(1, Number(document.getElementById("calcPeople").value || 1));
+      const days = Math.max(1, Number(document.getElementById("calcDays").value || 1));
+      const waterLiters = people * days * 3;
+      const meals = people * days * 3;
+      document.getElementById("calcOutput").textContent = `المياه المقترحة: ${waterLiters} لتر • الوجبات: ${meals} وجبة`;
+    }
+
+    function addNote() {
+      const title = document.getElementById("noteTitle").value.trim();
+      const body = document.getElementById("noteBody").value.trim();
+      if (!title && !body) return;
+      notes.unshift({ title: title || "ملاحظة ميدانية", body, time: new Date().toLocaleString("ar-SY") });
+      localStorage.setItem("watad_notes", JSON.stringify(notes));
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteBody").value = "";
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const box = document.getElementById("notesList");
+      if (!notes.length) {
+        box.textContent = "لا توجد ملاحظات بعد.";
+        return;
+      }
+      box.innerHTML = notes.map(n => `
+        <div class="card" style="background:var(--card-2); margin-bottom:8px;">
+          <strong>${n.title}</strong>
+          <div class="muted" style="font-size:11px;">${n.time}</div>
+          <div style="margin-top:4px;">${n.body}</div>
+        </div>
+      `).join("");
+    }
+
+    function savePlace() {
+      const name = document.getElementById("placeName").value.trim();
+      const gov = document.getElementById("placeGov").value;
+      const note = document.getElementById("placeNote").value.trim();
+      if (!name) return;
+      places.unshift({ name, gov, note });
+      localStorage.setItem("watad_places", JSON.stringify(places));
+      document.getElementById("placeName").value = "";
+      document.getElementById("placeNote").value = "";
+      closeModal("addPlaceModal");
+      renderPlaces();
+      updateBadges();
+    }
+
+    function renderPlaces() {
+      const box = document.getElementById("customPlacesList");
+      if (!places.length) {
+        box.textContent = "لم تقم بإضافة أماكن مخصصة بعد.";
+        return;
+      }
+      box.innerHTML = places.map(p => `
+        <div class="card" style="background:var(--card-2); margin-bottom:8px;">
+          <strong>${p.name}</strong> <span class="pill">${p.gov}</span>
+          ${p.note ? `<div class="muted" style="margin-top:4px;">${p.note}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function updateBadges() {
+      document.getElementById("ptsCountPill").textContent = `النقاط: ${points.length}`;
+      document.getElementById("savedPlacesPill").textContent = `الأماكن: ${places.length}`;
+    }
+
+    function exportAllJSON() {
+      const data = JSON.stringify({ points, places, notes }, null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "watad-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllData() {
+      if (!confirm("هل أنت متأكد من حذف جميع النقاط والأماكن والملاحظات؟")) return;
+      points = [];
+      places = [];
+      notes = [];
+      localStorage.removeItem("watad_pts");
+      localStorage.removeItem("watad_places");
+      localStorage.removeItem("watad_notes");
+      renderLog();
+      renderPlaces();
+      renderNotes();
+      updateBadges();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
